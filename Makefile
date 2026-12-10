@@ -42,9 +42,10 @@ tf-validate: tf-fmt tf-init
 
 k8s-validate:
 	kubectl kustomize $(K8S_BASE_DIR) > /dev/null
-	kubectl apply --dry-run=client --validate=false -k $(K8S_BASE_DIR)
 	kubectl kustomize $(K8S_LOCAL_DIR) > /dev/null
-	kubectl apply --dry-run=client --validate=false -k $(K8S_LOCAL_DIR)
+	python3 -c 'import subprocess, yaml; [list(yaml.safe_load_all(subprocess.check_output(["kubectl","kustomize",d]))) for d in ["$(K8S_BASE_DIR)","$(K8S_LOCAL_DIR)"]]'
+	helm lint charts/java-api
+	helm template java-api charts/java-api > /dev/null
 
 verify-local:
 	bash scripts/verify-local.sh

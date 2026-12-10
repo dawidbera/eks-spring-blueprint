@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: eks-java-api
+  labels:
+    app.kubernetes.io/name: eks-java-api
+    app.kubernetes.io/part-of: eks-spring-blueprint

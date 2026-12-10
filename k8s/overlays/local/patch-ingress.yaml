@@ -1,0 +1,13 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: java-api
+  namespace: eks-java-api
+  annotations:
+    alb.ingress.kubernetes.io/scheme: null
+    alb.ingress.kubernetes.io/target-type: null
+    alb.ingress.kubernetes.io/healthcheck-path: null
+    alb.ingress.kubernetes.io/healthcheck-interval-seconds: null
+    alb.ingress.kubernetes.io/success-codes: null
+spec:
+  ingressClassName: traefik

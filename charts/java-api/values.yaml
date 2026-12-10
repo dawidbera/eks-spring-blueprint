@@ -1,0 +1,50 @@
+replicaCount: 2
+
+image:
+  repository: project6-java-api
+  tag: local
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: java-api-sa
+  roleArn: "arn:aws:iam::123456789012:role/project6-eks-java-api-irsa"
+
+config:
+  awsRegion: us-east-1
+  s3BucketName: project6-eks-data
+  s3Endpoint: ""
+  s3PathStyleAccess: "false"
+
+externalSecret:
+  enabled: true
+  refreshInterval: 1h
+  secretStoreName: aws-secrets-manager
+  secretStoreKind: ClusterSecretStore
+  remoteSecretKey: project6/eks-java-api/db-credentials
+  targetSecretName: java-api-db-secret
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
+    alb.ingress.kubernetes.io/healthcheck-interval-seconds: "15"
+    alb.ingress.kubernetes.io/success-codes: "200"
+  host: ""
+  path: /
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

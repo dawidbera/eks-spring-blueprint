@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-api
+  namespace: eks-java-api
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: java-api
+          imagePullPolicy: Never
+          # Static credentials are injected only in the local k3d overlay for MinIO; EKS uses IRSA
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: local-s3-credentials
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: local-s3-credentials
+                  key: AWS_SECRET_ACCESS_KEY
