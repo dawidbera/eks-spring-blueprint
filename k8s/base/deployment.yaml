@@ -18,6 +18,10 @@ spec:
         app.kubernetes.io/component: api
     spec:
       serviceAccountName: java-api-sa
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "2"
       securityContext:
         runAsNonRoot: true
         runAsUser: 100

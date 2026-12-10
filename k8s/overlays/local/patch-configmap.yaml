@@ -6,5 +6,5 @@ metadata:
 data:
   AWS_REGION: "us-east-1"
   S3_BUCKET_NAME: "project6-eks-data"
-  S3_ENDPOINT: "http://minio.eks-java-api.svc.cluster.local:9000"
+  S3_ENDPOINT: "http://local-s3.eks-java-api.svc.cluster.local:5000"
   S3_PATH_STYLE_ACCESS: "true"
