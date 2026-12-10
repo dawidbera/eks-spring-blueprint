@@ -58,3 +58,8 @@ output "external_secrets_irsa_role_arn" {
   description = "IAM Role ARN used by the External Secrets Operator."
   value       = aws_iam_role.external_secrets_irsa.arn
 }
+
+output "db_secret_arn" {
+  description = "ARN of the AWS Secrets Manager secret containing database credentials."
+  value       = aws_secretsmanager_secret.db_credentials.arn
+}
