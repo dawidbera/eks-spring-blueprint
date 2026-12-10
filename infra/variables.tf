@@ -51,3 +51,27 @@ variable "node_max_size" {
   type        = number
   default     = 4
 }
+
+variable "app_namespace" {
+  description = "Kubernetes namespace hosting the Java API workload and ServiceAccount."
+  type        = string
+  default     = "eks-java-api"
+}
+
+variable "java_api_service_account_name" {
+  description = "Kubernetes ServiceAccount name bound to the Java API IRSA role."
+  type        = string
+  default     = "java-api-sa"
+}
+
+variable "s3_bucket_name" {
+  description = "Optional globally unique S3 bucket name. Leave null to generate a suffixed name."
+  type        = string
+  default     = null
+}
+
+variable "db_secret_name" {
+  description = "AWS Secrets Manager secret name storing database credentials for External Secrets Operator."
+  type        = string
+  default     = "project6/eks-java-api/db-credentials"
+}

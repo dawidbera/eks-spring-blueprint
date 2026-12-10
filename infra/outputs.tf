@@ -38,3 +38,23 @@ output "oidc_provider" {
   description = "OIDC issuer host/path without https:// prefix."
   value       = module.eks.oidc_provider
 }
+
+output "s3_bucket_name" {
+  description = "Name of the S3 bucket accessed by the Java API pods via IRSA."
+  value       = aws_s3_bucket.app_data.bucket
+}
+
+output "java_api_irsa_role_arn" {
+  description = "IAM Role ARN annotated on the Java API Kubernetes ServiceAccount."
+  value       = aws_iam_role.java_api_irsa.arn
+}
+
+output "alb_controller_irsa_role_arn" {
+  description = "IAM Role ARN used by the AWS Load Balancer Controller."
+  value       = aws_iam_role.alb_controller_irsa.arn
+}
+
+output "external_secrets_irsa_role_arn" {
+  description = "IAM Role ARN used by the External Secrets Operator."
+  value       = aws_iam_role.external_secrets_irsa.arn
+}
